@@ -18,7 +18,7 @@ use CoiSA\Http\Middleware\EchoBodyMiddleware;
 use CoiSA\Http\Middleware\ErrorHandlerMiddleware;
 use CoiSA\Http\Middleware\MiddlewareAggregator;
 use CoiSA\Http\Middleware\SendHeadersMiddleware;
-use Phly\EventDispatcher\EventDispatcher;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -41,12 +41,12 @@ class Application implements ApplicationInterface
      *
      * @param DispatcherInterface     $dispatcher
      * @param RequestHandlerInterface $errorHandler
-     * @param EventDispatcher         $eventDispatcher
+     * @param EventDispatcherInterface $eventDispatcher
      */
     public function __construct(
         DispatcherInterface $dispatcher,
         RequestHandlerInterface $errorHandler,
-        EventDispatcher $eventDispatcher
+        EventDispatcherInterface $eventDispatcher
     ) {
         $middleware = new MiddlewareAggregator(
             new SendHeadersMiddleware(),
