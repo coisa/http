@@ -22,6 +22,7 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestFactoryInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Message\StreamInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
@@ -59,6 +60,14 @@ final class RequestHandlerClientTest extends TestCase
 
         $this->request->getMethod()->willReturn($method);
         $this->request->getUri()->willReturn($uri);
+        $this->request->getHeaders()->willReturn([]);
+        $body = $this->prophesize(StreamInterface::class)->reveal();
+        $this->request->getBody()->willReturn($body);
+        $this->request->getProtocolVersion()->willReturn('1.1');
+        $this->request->getRequestTarget()->willReturn('/');
+        $this->serverRequest->withBody($body)->will([$this->serverRequest, 'reveal']);
+        $this->serverRequest->withProtocolVersion('1.1')->will([$this->serverRequest, 'reveal']);
+        $this->serverRequest->withRequestTarget('/')->will([$this->serverRequest, 'reveal']);
 
         $this->serverRequestFactory->createServerRequest($method, $uri, $_SERVER)->will([$this->serverRequest, 'reveal']);
 

@@ -60,11 +60,18 @@ final class RequestHandlerClient implements ClientInterface
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
         if (!$request instanceof ServerRequestInterface) {
-            $request = $this->serverRequestFactory->createServerRequest(
+            $serverRequest = $this->serverRequestFactory->createServerRequest(
                 $request->getMethod(),
                 $request->getUri(),
                 $_SERVER
             );
+            foreach ($request->getHeaders() as $name => $values) {
+                $serverRequest = $serverRequest->withHeader($name, $values);
+            }
+            $request = $serverRequest
+                ->withBody($request->getBody())
+                ->withProtocolVersion($request->getProtocolVersion())
+                ->withRequestTarget($request->getRequestTarget());
         }
 
         return $this->handler->handle($request);
