@@ -45,16 +45,16 @@ final class FilterAggregator implements FilterInterface
      */
     public function filter(UploadedFileInterface ...$uploadedFiles): \Iterator
     {
-        $filtered = clone $uploadedFiles;
+        $filtered = $uploadedFiles;
 
         foreach ($this->filters as $filter) {
             if (empty($filtered)) {
                 break;
             }
 
-            $filtered = $filter->filter(...$filtered);
+            $filtered = \iterator_to_array($filter->filter(...$filtered), false);
         }
 
-        return $filtered;
+        return new \ArrayIterator($filtered);
     }
 }
