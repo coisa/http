@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace CoiSA\Http;
 
+use CoiSA\Http\Client\RequestHandlerClient;
 use CoiSA\Http\Handler\MiddlewareHandler;
 use CoiSA\Http\Middleware\EchoBodyMiddleware;
 use CoiSA\Http\Middleware\ErrorHandlerMiddleware;
@@ -68,8 +69,7 @@ class Application implements ApplicationInterface
      */
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
-        // @FIXME convert RequestInterface to ServerRequestInterface
-        return $this->handle($request);
+        return (new RequestHandlerClient($this->middleware))->sendRequest($request);
     }
 
     /**
