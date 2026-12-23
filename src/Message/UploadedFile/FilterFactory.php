@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace CoiSA\Http\Client;
+namespace CoiSA\Http\Message\UploadedFile;
 
 use CoiSA\Http\Message\UploadedFile\Filter\ExtensionFilter;
 use CoiSA\Http\Message\UploadedFile\Filter\FilterAggregator;
@@ -22,7 +22,7 @@ use Psr\Container\ContainerInterface;
 /**
  * Class FilterFactory
  *
- * @package CoiSA\Http\Client
+ * @package CoiSA\Http\Message\UploadedFile
  */
 final class FilterFactory
 {

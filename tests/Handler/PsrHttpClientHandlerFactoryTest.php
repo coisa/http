@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test;
 
-use CoiSA\Http\Client\PsrHttpClientHandlerFactory;
+use CoiSA\Http\Handler\PsrHttpClientHandlerFactory;
 use CoiSA\Http\Handler\PsrHttpClientHandler;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Prophecy\ObjectProphecy;
