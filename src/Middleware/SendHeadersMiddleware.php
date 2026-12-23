@@ -32,18 +32,23 @@ final class SendHeadersMiddleware implements MiddlewareInterface
     {
         \ob_start();
 
-        $response = $handler->handle($request);
+        try {
+            $response = $handler->handle($request);
 
-        foreach ($response->getHeaders() as $header => $values) {
-            $name = $this->normalize($header);
+            foreach ($response->getHeaders() as $header => $values) {
+                $name = $this->normalize($header);
 
-            foreach ($values as $value) {
-                \header(
-                    \sprintf('%s: %s', $name, $value),
-                    true,
-                    $response->getStatusCode()
-                );
+                foreach ($values as $value) {
+                    \header(
+                        \sprintf('%s: %s', $name, $value),
+                        true,
+                        $response->getStatusCode()
+                    );
+                }
             }
+        } catch (\Throwable $exception) {
+            \ob_end_clean();
+            throw $exception;
         }
 
         \ob_get_flush();
