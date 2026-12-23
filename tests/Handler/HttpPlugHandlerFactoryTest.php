@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace CoiSA\Http\Test;
 
 use CoiSA\Http\Handler\GuzzleHandlerFactory;
-use CoiSA\Http\Handler\HttpPlugHandlerFactory;
 use CoiSA\Http\Handler\HttpPlugHandler;
+use CoiSA\Http\Handler\HttpPlugHandlerFactory;
 use Http\Client\HttpClient;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Prophecy\ObjectProphecy;

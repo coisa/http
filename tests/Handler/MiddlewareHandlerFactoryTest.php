@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test;
 
-use CoiSA\Http\Handler\MiddlewareHandlerFactory;
 use CoiSA\Http\Handler\MiddlewareHandler;
+use CoiSA\Http\Handler\MiddlewareHandlerFactory;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Prophecy\ObjectProphecy;
 use Psr\Container\ContainerInterface;
@@ -49,7 +49,10 @@ final class MiddlewareHandlerFactoryTest extends TestCase
         $this->factory = new MiddlewareHandlerFactory();
 
         $this->container->get(MiddlewareInterface::class)->shouldBeCalledOnce()->will([$this->middleware, 'reveal']);
-        $this->container->get(RequestHandlerInterface::class)->shouldBeCalledOnce()->will([$this->requestHandler, 'reveal']);
+        $this->container
+            ->get(RequestHandlerInterface::class)
+            ->shouldBeCalledOnce()
+            ->will([$this->requestHandler, 'reveal']);
     }
 
     public function testInvokeWithMiddlewareAndRequestHandlerWillReturnMiddlewareHandler(): void

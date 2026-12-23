@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test\Regression;
 
+use CoiSA\Http\Message\UploadedFile\FilterInterface;
 use CoiSA\Http\Message\UploadedFile\Filter\ExtensionFilter;
 use CoiSA\Http\Message\UploadedFile\Filter\FilterAggregator;
-use CoiSA\Http\Message\UploadedFile\FilterInterface;
+use Iterator;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\UploadedFileInterface;
+use ReflectionClass;
 use Zend\Diactoros\Stream;
 use Zend\Diactoros\UploadedFile;
 
@@ -23,28 +25,47 @@ final class FilterAggregatorTest extends TestCase
         $calls = [];
         $first = new class($calls) implements FilterInterface {
             private $calls;
-            public function __construct(array &$calls) { $this->calls =& $calls; }
-            public function filter(UploadedFileInterface ...$files): \Iterator { $this->calls[] = $files; yield from array_reverse($files); }
+            public function __construct(array &$calls)
+            {
+                $this->calls =& $calls;
+            }
+            public function filter(UploadedFileInterface ...$files): Iterator
+            {
+                $this->calls[] = $files;
+                yield from array_reverse($files);
+            }
         };
         $second = new class($calls) implements FilterInterface {
             private $calls;
-            public function __construct(array &$calls) { $this->calls =& $calls; }
-            public function filter(UploadedFileInterface ...$files): \Iterator { $this->calls[] = $files; yield from $files; }
+            public function __construct(array &$calls)
+            {
+                $this->calls =& $calls;
+            }
+            public function filter(UploadedFileInterface ...$files): Iterator
+            {
+                $this->calls[] = $files;
+                yield from $files;
+            }
         };
         self::assertSame([$b, $a], iterator_to_array((new FilterAggregator($first))->filter($a, $b)));
         $calls = [];
         self::assertSame([$b, $a], iterator_to_array((new FilterAggregator($first, $second))->filter($a, $b)));
         self::assertSame([[$a, $b], [$b, $a]], $calls);
         $calls = [];
-        self::assertSame([], iterator_to_array((new FilterAggregator(new ExtensionFilter('jpg'), $second))->filter($a)));
+        $empty = new FilterAggregator(new ExtensionFilter('jpg'), $second);
+        self::assertSame([], iterator_to_array($empty->filter($a)));
         self::assertSame([], $calls);
         $factoryFile = realpath(dirname(__DIR__, 2) . '/src/Message/UploadedFile/FilterFactory.php');
         require_once $factoryFile;
-        $factoryClasses = array_values(array_filter(get_declared_classes(), static function (string $class) use ($factoryFile): bool {
-            return (new \ReflectionClass($class))->getFileName() === $factoryFile;
-        }));
+        $factoryClasses = array_values(array_filter(
+            get_declared_classes(),
+            static function (string $class) use ($factoryFile): bool {
+                return (new ReflectionClass($class))->getFileName() === $factoryFile;
+            }
+        ));
         self::assertCount(1, $factoryClasses);
-        $factory = (new \ReflectionClass($factoryClasses[0]))->newInstance();
-        self::assertSame([$a, $b], iterator_to_array($factory->fromFilters(new ExtensionFilter('txt'))->filter($a, $b)));
+        $factory = (new ReflectionClass($factoryClasses[0]))->newInstance();
+        $aggregate = $factory->fromFilters(new ExtensionFilter('txt'));
+        self::assertSame([$a, $b], iterator_to_array($aggregate->filter($a, $b)));
     }
 }

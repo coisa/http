@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Message\UploadedFile\Filter;
 
+use ArrayIterator;
 use CoiSA\Http\Message\UploadedFile\FilterInterface;
 use Psr\Http\Message\UploadedFileInterface;
 
@@ -55,6 +56,6 @@ final class FilterAggregator implements FilterInterface
             $filtered = \iterator_to_array($filter->filter(...$filtered), false);
         }
 
-        return new \ArrayIterator($filtered);
+        return new ArrayIterator($filtered);
     }
 }
