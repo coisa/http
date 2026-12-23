@@ -25,7 +25,13 @@ final class BaseUriFactoryTest extends TestCase
                 }
             };
             $factory = new BaseUriFactory($uri, $inner);
-            foreach (['/items' => '/items', 'items' => '/items', '' => '/', '/items?q=test' => '/items?q=test'] as $path => $suffix) {
+            $cases = [
+                '/items' => '/items',
+                'items' => '/items',
+                '' => '/',
+                '/items?q=test' => '/items?q=test',
+            ];
+            foreach ($cases as $path => $suffix) {
                 $expected = 'https://example.invalid/api' . $suffix;
                 self::assertSame($expected, (string) $factory->createUri($path));
                 self::assertSame($expected, $inner->received);

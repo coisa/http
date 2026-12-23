@@ -69,7 +69,9 @@ final class RequestHandlerClientTest extends TestCase
         $this->serverRequest->withProtocolVersion('1.1')->will([$this->serverRequest, 'reveal']);
         $this->serverRequest->withRequestTarget('/')->will([$this->serverRequest, 'reveal']);
 
-        $this->serverRequestFactory->createServerRequest($method, $uri, $_SERVER)->will([$this->serverRequest, 'reveal']);
+        $this->serverRequestFactory
+            ->createServerRequest($method, $uri, $_SERVER)
+            ->will([$this->serverRequest, 'reveal']);
 
         $this->requestHandler->handle($this->request->reveal())->will([$this->response, 'reveal']);
         $this->requestHandler->handle($this->serverRequest->reveal())->will([$this->response, 'reveal']);

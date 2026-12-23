@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test;
 
-use CoiSA\Http\Handler\GuzzleHandlerFactory;
 use CoiSA\Http\Handler\GuzzleHandler;
+use CoiSA\Http\Handler\GuzzleHandlerFactory;
 use GuzzleHttp\ClientInterface;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Prophecy\ObjectProphecy;

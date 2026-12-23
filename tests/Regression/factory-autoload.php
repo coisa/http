@@ -2,14 +2,20 @@
 
 declare(strict_types=1);
 
+use CoiSA\Http\Handler\GuzzleHandlerFactory;
+use CoiSA\Http\Handler\HttpPlugHandlerFactory;
+use CoiSA\Http\Handler\MiddlewareHandlerFactory;
+use CoiSA\Http\Handler\PsrHttpClientHandlerFactory;
+use CoiSA\Http\Message\UploadedFile\FilterFactory;
+
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 foreach ([
-    \CoiSA\Http\Handler\GuzzleHandlerFactory::class,
-    \CoiSA\Http\Handler\HttpPlugHandlerFactory::class,
-    \CoiSA\Http\Handler\MiddlewareHandlerFactory::class,
-    \CoiSA\Http\Handler\PsrHttpClientHandlerFactory::class,
-    \CoiSA\Http\Message\UploadedFile\FilterFactory::class,
+    GuzzleHandlerFactory::class,
+    HttpPlugHandlerFactory::class,
+    MiddlewareHandlerFactory::class,
+    PsrHttpClientHandlerFactory::class,
+    FilterFactory::class,
 ] as $factory) {
     if (!class_exists($factory)) {
         throw new RuntimeException('Public factory cannot be autoloaded: ' . $factory);
