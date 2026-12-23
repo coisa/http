@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace CoiSA\Http\Client;
+namespace CoiSA\Http\Handler;
 
 use CoiSA\Http\Handler\GuzzleHandler;
 use GuzzleHttp\ClientInterface;
@@ -20,7 +20,7 @@ use Psr\Container\ContainerInterface;
 /**
  * Class GuzzleHandlerFactory
  *
- * @package CoiSA\Http\Client
+ * @package CoiSA\Http\Handler
  */
 final class GuzzleHandlerFactory
 {

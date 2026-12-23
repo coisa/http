@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace CoiSA\Http\Client;
+namespace CoiSA\Http\Handler;
 
 use CoiSA\Http\Handler\MiddlewareHandler;
 use Psr\Container\ContainerInterface;
@@ -21,7 +21,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * Class HttpPlugHandlerFactory
  *
- * @package CoiSA\Http\Client
+ * @package CoiSA\Http\Handler
  */
 final class MiddlewareHandlerFactory
 {
