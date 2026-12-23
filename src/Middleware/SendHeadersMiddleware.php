@@ -17,6 +17,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use Throwable;
 
 /**
  * Class SendHeadersMiddleware
@@ -32,22 +33,27 @@ final class SendHeadersMiddleware implements MiddlewareInterface
     {
         \ob_start();
 
-        $response = $handler->handle($request);
+        try {
+            $response = $handler->handle($request);
 
-        http_response_code($response->getStatusCode());
+            http_response_code($response->getStatusCode());
 
-        foreach ($response->getHeaders() as $header => $values) {
-            $name = $this->normalize($header);
+            foreach ($response->getHeaders() as $header => $values) {
+                $name = $this->normalize($header);
 
-            $replace = true;
-            foreach ($values as $value) {
-                header(
-                    \sprintf('%s: %s', $name, $value),
-                    $replace,
-                    $response->getStatusCode()
-                );
-                $replace = false;
+                $replace = true;
+                foreach ($values as $value) {
+                    header(
+                        \sprintf('%s: %s', $name, $value),
+                        $replace,
+                        $response->getStatusCode()
+                    );
+                    $replace = false;
+                }
             }
+        } catch (Throwable $exception) {
+            \ob_end_clean();
+            throw $exception;
         }
 
         \ob_get_flush();
