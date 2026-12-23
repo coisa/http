@@ -34,15 +34,19 @@ final class SendHeadersMiddleware implements MiddlewareInterface
 
         $response = $handler->handle($request);
 
+        http_response_code($response->getStatusCode());
+
         foreach ($response->getHeaders() as $header => $values) {
             $name = $this->normalize($header);
 
+            $replace = true;
             foreach ($values as $value) {
-                \header(
+                header(
                     \sprintf('%s: %s', $name, $value),
-                    true,
+                    $replace,
                     $response->getStatusCode()
                 );
+                $replace = false;
             }
         }
 
