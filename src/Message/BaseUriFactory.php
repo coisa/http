@@ -51,7 +51,7 @@ final class BaseUriFactory implements UriFactoryInterface
     public function createUri(string $uri = ''): UriInterface
     {
         $baseUrl = (string) $this->baseUrl;
-        $uri = $baseUrl . '/' . ltrim('/', $uri);
+        $uri = rtrim($baseUrl, '/') . '/' . ltrim($uri, '/');
 
         return $this->uriFactory->createUri($uri);
     }
