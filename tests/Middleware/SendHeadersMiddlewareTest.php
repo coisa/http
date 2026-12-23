@@ -28,6 +28,7 @@ final class SendHeadersMiddlewareTest extends AbstractMiddlewareTest
         parent::setUp();
 
         $this->middleware = new SendHeadersMiddleware();
+        $this->response->getStatusCode()->willReturn(200);
     }
 
     public function testSendExactHandlerResponseHeaders(): void
