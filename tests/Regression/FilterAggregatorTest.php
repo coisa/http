@@ -38,8 +38,13 @@ final class FilterAggregatorTest extends TestCase
         $calls = [];
         self::assertSame([], iterator_to_array((new FilterAggregator(new ExtensionFilter('jpg'), $second))->filter($a)));
         self::assertSame([], $calls);
-        require_once dirname(__DIR__, 2) . '/src/Message/UploadedFile/FilterFactory.php';
-        $factory = new \CoiSA\Http\Client\FilterFactory();
+        $factoryFile = realpath(dirname(__DIR__, 2) . '/src/Message/UploadedFile/FilterFactory.php');
+        require_once $factoryFile;
+        $factoryClasses = array_values(array_filter(get_declared_classes(), static function (string $class) use ($factoryFile): bool {
+            return (new \ReflectionClass($class))->getFileName() === $factoryFile;
+        }));
+        self::assertCount(1, $factoryClasses);
+        $factory = (new \ReflectionClass($factoryClasses[0]))->newInstance();
         self::assertSame([$a, $b], iterator_to_array($factory->fromFilters(new ExtensionFilter('txt'))->filter($a, $b)));
     }
 }
