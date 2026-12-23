@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test;
 
-use CoiSA\Http\Client\GuzzleHandlerFactory;
-use CoiSA\Http\Client\HttpPlugHandlerFactory;
+use CoiSA\Http\Handler\GuzzleHandlerFactory;
+use CoiSA\Http\Handler\HttpPlugHandlerFactory;
 use CoiSA\Http\Handler\HttpPlugHandler;
 use Http\Client\HttpClient;
 use PHPUnit\Framework\TestCase;

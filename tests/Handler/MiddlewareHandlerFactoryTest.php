@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace CoiSA\Http\Test;
 
-use CoiSA\Http\Client\MiddlewareHandlerFactory;
+use CoiSA\Http\Handler\MiddlewareHandlerFactory;
 use CoiSA\Http\Handler\MiddlewareHandler;
 use PHPUnit\Framework\TestCase;
 use Prophecy\Prophecy\ObjectProphecy;

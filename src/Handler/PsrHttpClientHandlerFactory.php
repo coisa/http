@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace CoiSA\Http\Client;
+namespace CoiSA\Http\Handler;
 
 use CoiSA\Http\Handler\PsrHttpClientHandler;
 use Psr\Container\ContainerInterface;
@@ -20,7 +20,7 @@ use Psr\Http\Client\ClientInterface;
 /**
  * Class PsrHttpClientHandlerFactory
  *
- * @package CoiSA\Http\Client
+ * @package CoiSA\Http\Handler
  */
 final class PsrHttpClientHandlerFactory
 {

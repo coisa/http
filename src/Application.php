@@ -13,12 +13,13 @@ declare(strict_types=1);
 
 namespace CoiSA\Http;
 
+use CoiSA\Http\Client\RequestHandlerClient;
 use CoiSA\Http\Handler\MiddlewareHandler;
 use CoiSA\Http\Middleware\EchoBodyMiddleware;
 use CoiSA\Http\Middleware\ErrorHandlerMiddleware;
 use CoiSA\Http\Middleware\MiddlewareAggregator;
 use CoiSA\Http\Middleware\SendHeadersMiddleware;
-use Phly\EventDispatcher\EventDispatcher;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -41,12 +42,12 @@ class Application implements ApplicationInterface
      *
      * @param DispatcherInterface     $dispatcher
      * @param RequestHandlerInterface $errorHandler
-     * @param EventDispatcher         $eventDispatcher
+     * @param EventDispatcherInterface $eventDispatcher
      */
     public function __construct(
         DispatcherInterface $dispatcher,
         RequestHandlerInterface $errorHandler,
-        EventDispatcher $eventDispatcher
+        EventDispatcherInterface $eventDispatcher
     ) {
         $middleware = new MiddlewareAggregator(
             new SendHeadersMiddleware(),
@@ -68,8 +69,7 @@ class Application implements ApplicationInterface
      */
     public function sendRequest(RequestInterface $request): ResponseInterface
     {
-        // @FIXME convert RequestInterface to ServerRequestInterface
-        return $this->handle($request);
+        return (new RequestHandlerClient($this->middleware))->sendRequest($request);
     }
 
     /**

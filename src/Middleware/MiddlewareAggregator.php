@@ -46,18 +46,14 @@ final class MiddlewareAggregator implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        $middleware = \current($this->middlewares);
+        $middleware = $this->middlewares[0] ?? null;
 
         if (!$middleware) {
-            \reset($this->middlewares);
-
             return $handler->handle($request);
         }
 
-        \next($this->middlewares);
-
         $requestHandler = new MiddlewareHandler(
-            $this,
+            new self(...\array_slice($this->middlewares, 1)),
             $handler
         );
 
